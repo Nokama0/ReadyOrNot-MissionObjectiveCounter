@@ -95,6 +95,12 @@ build you are on when reporting it.
    Installing or updating UE4SS overwrites this file with its default, so
    add the line again after an update.
 
+   Alternatively, on v4.0.0 you can leave `mods.txt` alone and create an
+   empty file named `enabled.txt` inside
+   `ue4ss\Mods\MissionObjectiveCounter\`. UE4SS starts every mod folder that
+   holds one, and a UE4SS update does not remove it. Use one method or the
+   other, not both.
+
 5. Restart the game if it was already running. `mods.txt` is only read at
    startup, so an already-running game will not pick up the new line.
 
@@ -251,7 +257,7 @@ on a fresh load, unless `START_VISIBLE` is set.
 ## Uninstall
 
 Delete `ue4ss\Mods\MissionObjectiveCounter\`, or set its line in `mods.txt`
-to `0`. Steam's **Properties then Installed Files then Verify integrity of
+to `0` (or delete its `enabled.txt` if you used that instead). Steam's **Properties then Installed Files then Verify integrity of
 game files** restores a clean install if anything else is ever in doubt.
 
 ## Verifying it loaded

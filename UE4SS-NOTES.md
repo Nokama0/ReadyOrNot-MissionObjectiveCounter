@@ -30,7 +30,10 @@ release is a different build with a smaller Lua API, and on it
 **Enabling a mod.** v4.0.0 still reads `Mods\mods.txt` and starts the mods it
 lists in file order (`Starting mods (from mods.txt (...) load order)...` in
 the log), then starts any mod folder holding an `enabled.txt`, in no defined
-order. This mod is documented and tested with the `mods.txt` line. The v4.0.0
+order and after everything in `mods.txt`, the built-in `Keybinds` mod included
+(`Mod 'MissionObjectiveCounter' has enabled.txt, starting mod.`). This mod was
+tested each way on its own, with the other absent, and attached and read
+identically; both together was not tested. The v4.0.0
 zip ships its own `mods.txt` and `UE4SS-settings.ini`, so installing it over an
 existing copy resets both.
 
