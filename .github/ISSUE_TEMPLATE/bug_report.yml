@@ -39,8 +39,8 @@ body:
       label: UE4SS build
       description: >-
         Paste the whole `UE4SS - ...` line from the top of UE4SS.log. The
-        version alone cannot always identify a build: experimental builds
-        share a version string with each other and with the old v3.0.1
+        version alone cannot always identify a build: the experimental builds
+        checked so far all call themselves v3.0.1 Beta, like the old v3.0.1
         release, and only the Git SHA on that line says which one you have.
       placeholder: UE4SS - v4.0.0 - Git SHA #30afe5ff
     validations:

@@ -17,9 +17,13 @@ Re-checked on 2026-12-07 against the **UE4SS v4.0.0 stable release** (log line
 `UE4SS - v4.0.0 - Git SHA #30afe5ff`) and Ready or Not v1.6, build `27084019`,
 in single player: `NotifyOnNewObject` fired for the HUD class, the panel
 attached, the out-param call shape resolved as one table per parameter
-(section 2), every read resolved, the attach, hotkey and poll paths all
-reported the game thread, and hot reload re-attached cleanly. No behaviour
-change from `1ba38db4` was found.
+(section 2), no read failed during the mission (the one
+`no live ScoringManager here` line in the log of the `mods.txt` launch came
+after the results screen, once the mission was over), the attach, hotkey and poll paths all reported the game
+thread, and hot reload re-attached cleanly. No
+behaviour change from `1ba38db4` was found. Which table each out-param lands
+in (section 2) was not re-measured on v4.0.0: diagnostics were off, and the
+mod reads by name across every table either way.
 Treat the build stamps as what was actually checked, not as a claim about every
 version. v4.0.0 installs into the same `ue4ss\` subfolder as the experimental
 builds, so the folder layout no longer tells stable from experimental; the
@@ -32,10 +36,11 @@ lists in file order (`Starting mods (from mods.txt (...) load order)...` in
 the log), then starts any mod folder holding an `enabled.txt`, in no defined
 order and after everything in `mods.txt`, the built-in `Keybinds` mod included
 (`Mod 'MissionObjectiveCounter' has enabled.txt, starting mod.`). This mod was
-tested each way on its own, with the other absent, and attached and read
-identically; both together was not tested. The v4.0.0
-zip ships its own `mods.txt` and `UE4SS-settings.ini`, so installing it over an
-existing copy resets both.
+tested each way on its own, with the other absent, and logged the same attach
+and read lines; the `enabled.txt` run did not include a hot reload, and both
+together was not tested. The v4.0.0
+zip ships its own `mods.txt` and `UE4SS-settings.ini`, so extracting it over an
+existing install in the `ue4ss\` layout resets both.
 
 **Contents**
 
@@ -106,8 +111,8 @@ lands in depends on the build:
   in the *first* table: `a.EvidenceCollected` and `a.TotalEvidence`, with `b`
   left empty. That was a bug. UE4SS left the first table on the Lua stack, so
   every later out-param was bound to it as well.
-- **From that commit on** (checked on `1ba38db4` and on v4.0.0), each out-param
-  gets its own table: `a.EvidenceCollected` and `b.TotalEvidence`.
+- **From that commit on** (checked on `1ba38db4`), each out-param gets its own
+  table: `a.EvidenceCollected` and `b.TotalEvidence`.
 
 Reading each parameter by its own declared name, searching every table you
 passed in order, is correct on both. Code that reads only the first table
@@ -195,8 +200,8 @@ callback back onto a UE4SS thread. `ExecuteInGameThread` and
 `ExecuteInGameThreadWithDelay` do marshal.
 
 The evidence is that they exist as separate functions rather than as a flag on
-`ExecuteWithDelay`. Confirmed present in the experimental `v3.0.1 Beta`
-`UE4SS.dll` alongside `ExecuteInGameThreadAfterFrames`,
+`ExecuteWithDelay`. Confirmed present in UE4SS v3.0.1 Beta's `UE4SS.dll`
+alongside `ExecuteInGameThreadAfterFrames`,
 `RetriggerableExecuteInGameThreadWithDelay` and `GetGameThreadId`.
 
 ### Why it matters

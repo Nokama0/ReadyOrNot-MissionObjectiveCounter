@@ -22,14 +22,22 @@ included in this zip; install it yourself from the source project:
 - Download: <https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0>
   (`UE4SS_v4.0.0.zip`)
 
-This mod needs **UE4SS v4.0.0 or newer**. A recent `experimental-latest` build
-works as well.
+Use **UE4SS v4.0.0**, the release this mod was last tested on. Newer releases
+are expected to work but have not been tested. Before that the mod was
+confirmed on `experimental-latest` builds, the last of them `1ba38db4`, tested
+on 14 October 2026; no experimental build has been tested since.
 
 To check what you have, open `ue4ss\UE4SS.log` and read the line near the top
 that starts with `UE4SS -`. On v4.0.0 it reads
-`UE4SS - v4.0.0 - Git SHA #30afe5ff`. If it says `v3.0.1 Beta`, you have either
-the old stable release or an experimental build from before v4.0.0, and the
-simplest fix is to install v4.0.0 over it.
+`UE4SS - v4.0.0 - Git SHA #30afe5ff`. Experimental build `1ba38db4` reads
+`UE4SS - v3.0.1 Beta #0 - Git SHA #1ba38db4`. If yours says `v3.0.1 Beta` and
+you are unsure which build it is, extract the v4.0.0 zip over it; the tested
+install was upgraded from `1ba38db4` that way.
+
+If there is no `ue4ss\` folder at all and `UE4SS.dll` sits directly in
+`Win64\`, you have the older layout used by the v3.0.1 stable release.
+Upgrading from that layout was not tested here; follow UE4SS's own
+installation guide at <https://docs.ue4ss.com/installation-guide.html>.
 
 Do not use the old **v3.0.1** stable release. On it, `NotifyOnNewObject` never
 fires for this game's HUD class, so the mod loads and binds its key but can
@@ -39,13 +47,14 @@ If you use `experimental-latest` instead, note that it is a rolling tag. It is
 rebuilt continuously and never changes name, so a copy downloaded months ago
 still calls itself experimental-latest. Builds from before **14 June 2026**
 carry a use-after-free in UE4SS's string intern pool that can crash the game
-when a mod constructs many widgets at once. v4.0.0 includes the fix.
+when a mod constructs many widgets at once. The v4.0.0 release notes list the fix (UE4SS #1271). Download
+experimental-latest again if you are unsure which build you have.
 
 The reflected signatures this mod reads (`GetSuspectCount`, `GetScoreGroups`
 and the rest) were read from and confirmed against **Ready or Not build
 `23037110`**, confirmed again on build `25784851` with UE4SS `1ba38db4` on
 14 October 2026, and again on game v1.6 (build `27084019`) with UE4SS v4.0.0
-on 7 December 2026. That is a recorded baseline, not an enforced requirement: the
+on 7 December 2026, in single player. That is a recorded baseline, not an enforced requirement: the
 mod does not check the game's version and will still try to load on a
 different build. If the game updates and the counters stop matching what you
 see on screen, or `UE4SS.log` starts logging reads it could not complete,
@@ -92,17 +101,19 @@ build you are on when reporting it.
    ```
 
    UE4SS v4.0.0 still loads mods from `mods.txt`, in the order listed.
-   Installing or updating UE4SS overwrites this file with its default, so
-   add the line again after an update.
+   The v4.0.0 zip contains its own `mods.txt`, so extracting it over an
+   existing install in the `ue4ss\` layout replaces this file with the default; add the line again
+   afterwards.
 
    Alternatively, on v4.0.0 you can leave `mods.txt` alone and create an
    empty file named `enabled.txt` inside
-   `ue4ss\Mods\MissionObjectiveCounter\`. UE4SS starts every mod folder that
-   holds one, and a UE4SS update does not remove it. Use one method or the
-   other, not both.
+   `ue4ss\Mods\MissionObjectiveCounter\`. UE4SS v4.0.0 started the mod from
+   that file alone when tested. The v4.0.0 zip contains no file inside this
+   mod's folder, so extracting it again leaves `enabled.txt` in place. Use
+   one method or the other, not both.
 
-5. Restart the game if it was already running. `mods.txt` is only read at
-   startup, so an already-running game will not pick up the new line.
+5. Restart the game if it was already running, so that UE4SS loads the
+   mod.
 
 ## Using it
 
