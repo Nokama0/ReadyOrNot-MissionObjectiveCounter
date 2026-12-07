@@ -19,25 +19,33 @@ Press **F7** in a mission to show it, press F7 again to hide it.
 **UE4SS** is an injectable Lua scripting system for UE4/UE5 games. It is not
 included in this zip; install it yourself from the source project:
 
-- Download: <https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/experimental-latest>
+- Download: <https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0>
+  (`UE4SS_v4.0.0.zip`)
 
-This mod needs the **experimental** build, not the tagged stable release. Both
-report themselves as `v3.0.1 Beta`, so the version string cannot tell them
-apart. The folder layout can: the experimental build installs into
-`ReadyOrNot\Binaries\Win64\ue4ss\`, while stable puts `UE4SS.dll` directly in
-`Win64\`. On stable, `NotifyOnNewObject` never fires for this game's HUD class,
-so the mod loads and binds its key but can never attach a panel.
+This mod needs **UE4SS v4.0.0 or newer**. A recent `experimental-latest` build
+works as well.
 
-`experimental-latest` is a rolling tag. It is rebuilt continuously and never
-changes name, so a copy downloaded months ago still calls itself
-experimental-latest. Builds from before **14 June 2026** carry a use-after-free
-in UE4SS's string intern pool that can crash the game when a mod constructs
-many widgets at once. Download it again if you are unsure which you have.
+To check what you have, open `ue4ss\UE4SS.log` and read the line near the top
+that starts with `UE4SS -`. On v4.0.0 it reads
+`UE4SS - v4.0.0 - Git SHA #30afe5ff`. If it says `v3.0.1 Beta`, you have either
+the old stable release or an experimental build from before v4.0.0, and the
+simplest fix is to install v4.0.0 over it.
+
+Do not use the old **v3.0.1** stable release. On it, `NotifyOnNewObject` never
+fires for this game's HUD class, so the mod loads and binds its key but can
+never attach a panel.
+
+If you use `experimental-latest` instead, note that it is a rolling tag. It is
+rebuilt continuously and never changes name, so a copy downloaded months ago
+still calls itself experimental-latest. Builds from before **14 June 2026**
+carry a use-after-free in UE4SS's string intern pool that can crash the game
+when a mod constructs many widgets at once. v4.0.0 includes the fix.
 
 The reflected signatures this mod reads (`GetSuspectCount`, `GetScoreGroups`
 and the rest) were read from and confirmed against **Ready or Not build
-`23037110`**, and confirmed again on build `25784851` with UE4SS `1ba38db4` on
-14 October 2026. That is a recorded baseline, not an enforced requirement: the
+`23037110`**, confirmed again on build `25784851` with UE4SS `1ba38db4` on
+14 October 2026, and again on game v1.6 (build `27084019`) with UE4SS v4.0.0
+on 7 December 2026. That is a recorded baseline, not an enforced requirement: the
 mod does not check the game's version and will still try to load on a
 different build. If the game updates and the counters stop matching what you
 see on screen, or `UE4SS.log` starts logging reads it could not complete,
@@ -51,7 +59,8 @@ build you are on when reporting it.
 
 2. Go to `ReadyOrNot\Binaries\Win64\`. UE4SS should already be installed
    there, with a `ue4ss\Mods\` folder present. If it is not, install UE4SS
-   first.
+   first: extract `UE4SS_v4.0.0.zip` into this folder, so that `dwmapi.dll`
+   sits beside the game's exe and everything else is inside `ue4ss\`.
 
 3. The zip contains a single `MissionObjectiveCounter` folder. Drag that
    folder straight into `ue4ss\Mods\`. Do not rename it: the name has to
@@ -81,6 +90,10 @@ build you are on when reporting it.
    ```
    MissionObjectiveCounter : 1
    ```
+
+   UE4SS v4.0.0 still loads mods from `mods.txt`, in the order listed.
+   Installing or updating UE4SS overwrites this file with its default, so
+   add the line again after an update.
 
 5. Restart the game if it was already running. `mods.txt` is only read at
    startup, so an already-running game will not pick up the new line.

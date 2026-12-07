@@ -13,9 +13,26 @@ Re-checked on 2026-10-14 against UE4SS `1ba38db4` (`v3.0.1-1176`) and Ready or
 Not build `25784851` in single player: the panel attached, every read
 resolved, and hot reload re-attached cleanly. The one behaviour change found is
 in section 2.
+Re-checked on 2026-12-07 against the **UE4SS v4.0.0 stable release** (log line
+`UE4SS - v4.0.0 - Git SHA #30afe5ff`) and Ready or Not v1.6, build `27084019`,
+in single player: `NotifyOnNewObject` fired for the HUD class, the panel
+attached, the out-param call shape resolved as one table per parameter
+(section 2), every read resolved, the attach, hotkey and poll paths all
+reported the game thread, and hot reload re-attached cleanly. No behaviour
+change from `1ba38db4` was found.
 Treat the build stamps as what was actually checked, not as a claim about every
-version. The tagged stable v3.0.1 release is a different build with a different
-folder layout and a smaller Lua API; see section 7.
+version. v4.0.0 installs into the same `ue4ss\` subfolder as the experimental
+builds, so the folder layout no longer tells stable from experimental; the
+`UE4SS -` line at the top of `UE4SS.log` does. The older tagged stable v3.0.1
+release is a different build with a smaller Lua API, and on it
+`NotifyOnNewObject` never fires for this game's HUD class.
+
+**Enabling a mod.** v4.0.0 still reads `Mods\mods.txt` and starts the mods it
+lists in file order (`Starting mods (from mods.txt (...) load order)...` in
+the log), then starts any mod folder holding an `enabled.txt`, in no defined
+order. This mod is documented and tested with the `mods.txt` line. The v4.0.0
+zip ships its own `mods.txt` and `UE4SS-settings.ini`, so installing it over an
+existing copy resets both.
 
 **Contents**
 
@@ -86,8 +103,8 @@ lands in depends on the build:
   in the *first* table: `a.EvidenceCollected` and `a.TotalEvidence`, with `b`
   left empty. That was a bug. UE4SS left the first table on the Lua stack, so
   every later out-param was bound to it as well.
-- **From that commit on** (checked on `1ba38db4`), each out-param gets its own
-  table: `a.EvidenceCollected` and `b.TotalEvidence`.
+- **From that commit on** (checked on `1ba38db4` and on v4.0.0), each out-param
+  gets its own table: `a.EvidenceCollected` and `b.TotalEvidence`.
 
 Reading each parameter by its own declared name, searching every table you
 passed in order, is correct on both. Code that reads only the first table
@@ -175,8 +192,8 @@ callback back onto a UE4SS thread. `ExecuteInGameThread` and
 `ExecuteInGameThreadWithDelay` do marshal.
 
 The evidence is that they exist as separate functions rather than as a flag on
-`ExecuteWithDelay`. Confirmed present in UE4SS v3.0.1 Beta's `UE4SS.dll`
-alongside `ExecuteInGameThreadAfterFrames`,
+`ExecuteWithDelay`. Confirmed present in the experimental `v3.0.1 Beta`
+`UE4SS.dll` alongside `ExecuteInGameThreadAfterFrames`,
 `RetriggerableExecuteInGameThreadWithDelay` and `GetGameThreadId`.
 
 ### Why it matters
